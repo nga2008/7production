@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU ESP111 — Unit 7: Production | Flashcards, Gap-Fills & Short-Answer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold border border-red-200 mb-2">
+            <span>FTU Business Studies · ESP111</span>
+            <span>•</span>
+            <span>Unit 7: Production</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Production &amp; Operations Exam Prep
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Active-recall flashcards, no-word-bank gap-fills &amp; 4–6 sentence short answers based on Unit 7 slides.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <div class="text-center">
+            <div id="stat-mastered" class="text-lg font-bold text-emerald-600">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mastered</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-total" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Terms</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-quiz-score" class="text-lg font-bold text-indigo-600">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Gap-Fill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+        <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">
+          Flashcards
+        </button>
+        <button type="button" data-tab="gapfills" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Gap-Fills (No Word Bank)
+        </button>
+        <button type="button" data-tab="shortanswer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Short-Answer Questions
+        </button>
+        <button type="button" data-tab="glossary" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Key Terms List
+        </button>
+      </nav>
+    </header>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topic</label>
+          <select id="fc-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="fc-unmastered-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Unmastered Only: Off
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="fc-direction-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+            Front: Definition → Back: Term
+          </button>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+        <span id="fc-counter">Card 1 of 1</span>
+        <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">Space</kbd> to flip</span>
+      </div>
+
+      <div class="perspective-1000">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard" class="preserve-3d relative w-full min-h-[280px] sm:min-h-[310px] cursor-pointer focus:outline-none">
+          <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-topic" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Topic</span>
+              <span id="fc-front-status" class="px-2.5 py-1 rounded-md text-xs font-semibold"></span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div id="fc-front-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Definition / Clue</div>
+              <p id="fc-front-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+          </div>
+
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-topic" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">Topic</span>
+              <span class="text-xs text-slate-400">Answer</span>
+            </div>
+            <div class="my-auto py-3 text-center space-y-3">
+              <div id="fc-back-main" class="text-2xl sm:text-3xl font-bold text-amber-300 tracking-tight"></div>
+              <p id="fc-back-sub" class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto"></p>
+              <div id="fc-back-example" class="text-xs text-slate-400 italic max-w-xl mx-auto"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400">Vietnamese: <span id="fc-back-vi" class="text-slate-200 font-medium"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-base font-semibold text-slate-800">All cards in this topic are marked Mastered!</p>
+        <p class="text-sm text-slate-500 mt-1">Turn off "Unmastered Only" or switch to another topic to keep practicing.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Prev
+          </button>
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-mark-review" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
+            Need Review
+          </button>
+          <button type="button" id="fc-mark-mastered" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+            Got It ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILLS VIEW -->
+    <section id="view-gapfills" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="gf-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Set</label>
+          <select id="gf-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (30)</option>
+            <option value="exam15">Exam Simulation (15 Random)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Correct: <span id="gf-correct-count">0</span></span>
+          <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Wrong: <span id="gf-wrong-count">0</span></span>
+          <button type="button" id="gf-reset-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span id="gf-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+          <span id="gf-progress">Question 1 of 30</span>
+        </div>
+
+        <p id="gf-sentence" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+
+        <div id="gf-hint-box" class="hidden text-sm font-mono bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-3.5 py-2"></div>
+
+        <form id="gf-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="gf-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type the exact key term (no word bank)..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" id="gf-submit-btn" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Check
+          </button>
+          <button type="button" id="gf-hint-btn" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Hint
+          </button>
+        </form>
+
+        <div id="gf-feedback" class="hidden rounded-xl p-4 text-sm space-y-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="gf-prev-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            ← Previous
+          </button>
+          <button type="button" id="gf-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-summary" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Set Completed!</h2>
+        <p id="gf-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="gf-retry-wrong-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors">
+            Retry Wrong Answers
+          </button>
+          <button type="button" id="gf-restart-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Practice Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT-ANSWER VIEW -->
+    <section id="view-shortanswer" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="sa-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter</label>
+          <select id="sa-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (13)</option>
+            <option value="stopcheck">Stop &amp; Check Only (6)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">Practiced: <span id="sa-practiced-count">0</span> / <span id="sa-total-count">13</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="sa-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+            <span id="sa-source-badge" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200">Stop &amp; Check</span>
+          </div>
+          <span id="sa-progress" class="text-slate-500">Question 1 of 13</span>
+        </div>
+
+        <div>
+          <h2 id="sa-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <p class="text-xs text-slate-500 mt-1.5">FTU Exam Target: Write <strong>4–6 clear sentences</strong> using accurate Unit 7 key terms.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <label for="sa-textarea">Your Answer</label>
+            <span id="sa-length-counter">0 sentences • 0 words</span>
+          </div>
+          <textarea
+            id="sa-textarea"
+            rows="6"
+            placeholder="Write your 4–6 sentence answer here before checking feedback and the model answer..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sa-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Check &amp; Get Revision Tips
+            </button>
+            <button type="button" id="sa-clear-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sa-prev-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+              ← Prev
+            </button>
+            <button type="button" id="sa-next-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-feedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Revision Feedback</h3>
+            <span id="sa-score-badge" class="px-2.5 py-1 rounded-md text-xs font-bold"></span>
+          </div>
+          <p id="sa-length-feedback" class="text-sm text-slate-700"></p>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Key Concepts Coverage</div>
+            <div id="sa-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="sa-revision-tip" class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3"></div>
+          <div class="pt-1">
+            <button type="button" id="sa-show-model-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+              Show Model Answer (4–6 sentences)
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-model-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider">Suggested Model Answer</h3>
+            <span id="sa-model-meta" class="text-xs font-semibold text-emerald-700"></span>
+          </div>
+          <p id="sa-model-text" class="text-sm sm:text-base text-emerald-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY VIEW -->
+    <section id="view-glossary" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input
+          id="gl-search"
+          type="search"
+          placeholder="Search key terms or definitions..."
+          class="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select id="gl-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div id="gl-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const TERMS = [
+      // 1. Production Basics
+      { id: 'u7-production', topic: 'Production Basics', term: 'production', def: 'The process of transforming inputs (land, raw materials, labour, capital, information) into valuable outputs (finished goods or services).', example: 'Turning raw cotton, workers, and sewing machines into finished t-shirts.', vi: 'Sản xuất' },
+      { id: 'u7-input', topic: 'Production Basics', term: 'input', def: 'The stage of gathering all necessary resources—raw materials, labour, capital (machinery/equipment), and information—for production.', example: 'For a university course: lecturer expertise, textbooks, classrooms, and IT.', vi: 'Đầu vào' },
+      { id: 'u7-transformation', topic: 'Production Basics', term: 'transformation (conversion)', def: 'The "heart" of production where inputs are converted into outputs and value is added through processing, assembling, or service delivery.', example: 'Cleaning, spinning, weaving, cutting, and sewing cotton into a t-shirt.', vi: 'Chuyển đổi / chế biến' },
+      { id: 'u7-output', topic: 'Production Basics', term: 'output', def: 'The final product or service ready for consumption or distribution to the customer.', example: 'A finished packaged t-shirt or an educated student earning course credit.', vi: 'Đầu ra / sản phẩm hoàn thành' },
+      { id: 'u7-raw-materials', topic: 'Production Basics', term: 'raw materials', def: 'Basic items such as wood, iron ore, raw cotton, or crude petroleum that must be treated before they can be used in manufacturing.', example: 'A reliable source of raw materials is essential for continuous manufacturing.', vi: 'Nguyên vật liệu thô' },
+      { id: 'u7-finished-goods', topic: 'Production Basics', term: 'finished goods', def: 'Complete products that have passed through all manufacturing stages and are ready to sell to customers.', example: 'Viewing finished goods in the showroom rather than on the factory floor.', vi: 'Thành phẩm' },
+      { id: 'u7-manufacturing-costs', topic: 'Production Basics', term: 'manufacturing costs', def: 'The total money needed to make a product, including materials, labour, and factory overheads.', example: 'Keeping manufacturing costs to a minimum helps keep market prices competitive.', vi: 'Chi phí sản xuất' },
+      { id: 'u7-capacity-planning', topic: 'Production Basics', term: 'capacity planning', def: 'Measuring the amount of work that can be done within a certain time and determining how many people and machines are needed.', example: 'Never starting a project without calculating required staff and equipment.', vi: 'Hoạch định công suất' },
+      { id: 'u7-optimum-capacity', topic: 'Production Basics', term: 'optimum capacity', def: 'The most efficient level of production or output, keeping unit production costs to a minimum.', example: 'Operating at optimum capacity allows a firm to offer lower prices to clients.', vi: 'Công suất tối ưu' },
+      { id: 'u7-resource-allocation', topic: 'Production Basics', term: 'resource allocation', def: 'Assigning people and machines to projects in a way that optimises production and results.', example: 'Without effective resource allocation, output cannot keep up with demand.', vi: 'Phân bổ nguồn lực' },
+      { id: 'u7-make-or-buy', topic: 'Production Basics', term: 'make-or-buy decision', def: 'Evaluating cost, quality control, capacity, core competencies, and supplier reliability to decide whether to produce in-house or outsource.', example: 'Considering supply chain stability and IP protection before outsourcing.', vi: 'Quyết định tự sản xuất hay thuê ngoài' },
+
+      // 2. Strategic Trade-Offs & Quality
+      { id: 'u7-lead-time', topic: 'Strategic Trade-Offs & Quality', term: 'lead time (cycle time)', def: 'The length of time that lapses between placing an order for something and receiving it.', example: 'Long delivery lead times risk losing customers to faster competitors.', vi: 'Thời gian chờ / chu kỳ giao hàng' },
+      { id: 'u7-purchasing-power', topic: 'Strategic Trade-Offs & Quality', term: 'purchasing power', def: 'The quantity of goods or services that can be bought by a group of people, a sector, or an organisation.', example: 'A recession reduces overall purchasing power, forcing cuts in output.', vi: 'Sức mua' },
+      { id: 'u7-product-recall', topic: 'Strategic Trade-Offs & Quality', term: 'product recall', def: 'The removal from sale of an item that might be dangerous to the people who have bought it.', example: 'Issuing a product recall when dangerous electrical faults are discovered.', vi: 'Thu hồi sản phẩm' },
+      { id: 'u7-offshore-production', topic: 'Strategic Trade-Offs & Quality', term: 'offshore production', def: 'The manufacture of goods in another country for import back to the domestic market to reduce costs.', example: 'Using offshore production to compete successfully on price at home.', vi: 'Sản xuất ở nước ngoài' },
+      { id: 'u7-planned-obsolescence', topic: 'Strategic Trade-Offs & Quality', term: 'planned obsolescence', def: 'Designing products so that they have a limited lifespan and therefore need to be replaced more often.', example: 'Building planned obsolescence into electronics so customers upgrade sooner.', vi: 'Lỗi thời có chủ đích' },
+      { id: 'u7-supply-chain', topic: 'Strategic Trade-Offs & Quality', term: 'supply chain', def: 'The network of manufacturers, wholesalers, distributors, and retailers who make, deliver, and sell products to customers.', example: 'A packaging supplier is a vital link in the frozen-food supply chain.', vi: 'Chuỗi cung ứng' },
+      { id: 'u7-zero-defects', topic: 'Strategic Trade-Offs & Quality', term: 'zero defects', def: 'A strict quality standard meaning products have no faults before leaving the factory.', example: 'No goods leave the factory unless zero defects are confirmed.', vi: 'Không lỗi (chất lượng tuyệt đối)' },
+      { id: 'u7-random-sampling', topic: 'Strategic Trade-Offs & Quality', term: 'random sampling', def: 'Testing a few items selected at random from one batch of products before they are sent for sale.', example: 'Using random sampling instead of inspecting every single unit.', vi: 'Kiểm tra mẫu ngẫu nhiên' },
+
+      // 3. Production Methods
+      { id: 'u7-job-production', topic: 'Production Methods', term: 'job production', def: 'Producing a single, unique product (or very limited quantity) one at a time to meet specific customer orders.', example: 'A tailor making a custom suit, an architect designing a house, or bespoke furniture.', vi: 'Sản xuất đơn chiếc' },
+      { id: 'u7-batch-production', topic: 'Production Methods', term: 'batch production', def: 'Producing a limited quantity of identical products in groups ("batches"), where each batch finishes one stage before moving to the next.', example: 'A bakery baking 100 croissants and then 50 loaves of bread.', vi: 'Sản xuất theo lô' },
+      { id: 'u7-flow-production', topic: 'Production Methods', term: 'flow (mass) production', def: 'Continuously producing large quantities of identical, standardised products using specialised machinery and assembly lines.', example: 'A Coca-Cola bottling plant, smartphone factories, or car assembly plants.', vi: 'Sản xuất hàng loạt / dây chuyền' },
+      { id: 'u7-assembly-line', topic: 'Production Methods', term: 'assembly line (production line)', def: 'A production system where a product moves steadily through a factory as new parts are added at each workstation.', example: 'Car bodies moving along a conveyor belt while doors and wheels are fitted.', vi: 'Dây chuyền lắp ráp' },
+      { id: 'u7-economies-of-scale', topic: 'Production Methods', term: 'economies of scale', def: 'Cost advantages gained when high-volume flow production lowers the average production cost per unit.', example: 'Flow production achieves economies of scale through continuous output.', vi: 'Tính kinh tế theo quy mô' },
+      { id: 'u7-worker-alienation', topic: 'Production Methods', term: 'worker alienation', def: 'Low motivation and disconnection felt when an employee performs a single, repetitive task on a mass production line.', example: 'Cellular production reduces worker alienation via job rotation and teamwork.', vi: 'Sự xa lánh / nhàm chán của người lao động' },
+
+      // 4. Lean Production & Kaizen
+      { id: 'u7-lean-production', topic: 'Lean Production & Kaizen', term: 'lean production', def: 'A customer-centric philosophy (from Toyota) focused on maximising customer value while minimising waste (muda) using fewer resources.', example: 'Doing more with less—less time, less inventory, less space, less effort.', vi: 'Sản xuất tinh gọn' },
+      { id: 'u7-muda', topic: 'Lean Production & Kaizen', term: 'muda (waste)', def: 'Any activity in a production process that consumes resources but adds no value for the customer.', example: 'Waiting, defects, overproduction, and excess inventory.', vi: 'Lãng phí (Muda)' },
+      { id: 'u7-downtime', topic: 'Lean Production & Kaizen', term: '8 Wastes (DOWNTIME)', def: 'Defects, Overproduction, Waiting, Non-Utilized (Unused) Talent, Transportation, Inventory, Motion, and Extra-Processing.', example: 'Kaizen targets all eight forms of DOWNTIME waste.', vi: '8 loại lãng phí (DOWNTIME)' },
+      { id: 'u7-kaizen', topic: 'Lean Production & Kaizen', term: 'Kaizen', def: 'A Japanese term meaning "continuous improvement": small, incremental improvements made by every employee from top management to frontline workers.', example: 'Organising colour-coded screw bins near an assembly line to save search time.', vi: 'Cải tiến liên tục (Kaizen)' },
+      { id: 'u7-pdca', topic: 'Lean Production & Kaizen', term: 'PDCA cycle', def: 'A four-step continuous improvement loop—Plan, Do, Check, Act—used in Kaizen to solve problems systematically.', example: 'Plan screw bins → Do small trial → Check time saved → Act to standardise.', vi: 'Chu trình PDCA' },
+      { id: 'u7-kanban', topic: 'Lean Production & Kaizen', term: 'Kanban system', def: 'A visual management tool using cards or boards to signal the need for material replenishment and prevent overproduction.', example: 'Sending a Kanban card to the warehouse when a component bin runs empty.', vi: 'Hệ thống Kanban' },
+      { id: 'u7-opportunity-cost', topic: 'Lean Production & Kaizen', term: 'opportunity cost', def: 'The lost profit or benefit from tying up capital in large inventories instead of investing it more profitably elsewhere.', example: 'Reading 2 notes that excess inventory incurs warehousing, insurance, and opportunity cost.', vi: 'Chi phí cơ hội' },
+
+      // 5. JIT & Cell Production
+      { id: 'u7-inventories', topic: 'JIT & Cell Production', term: 'inventories', def: 'The stock of raw materials, work-in-progress (WIP), and finished goods held by a business.', example: 'Large inventories protect against delays but increase storage and obsolescence risks.', vi: 'Hàng tồn kho' },
+      { id: 'u7-jit', topic: 'JIT & Cell Production', term: 'Just-in-Time (JIT)', def: 'An inventory and production method where materials arrive and goods are produced only at the exact time they are needed.', example: 'Car parts delivered directly to the assembly line just before installation.', vi: 'Sản xuất đúng thời điểm (JIT)' },
+      { id: 'u7-pull-system', topic: 'JIT & Cell Production', term: 'pull system', def: 'A JIT mechanism where production is triggered by actual customer orders or downstream demand rather than sales forecasts.', example: 'Assembling smartphones only after confirmed customer orders arrive.', vi: 'Hệ thống kéo' },
+      { id: 'u7-buffer-stock', topic: 'JIT & Cell Production', term: 'buffer stock', def: 'Reserve inventory kept on hand to absorb unexpected demand spikes or supply chain interruptions.', example: 'Because JIT holds little or no buffer stock, supplier delays can halt the whole line.', vi: 'Hàng tồn kho dự phòng' },
+      { id: 'u7-cell-production', topic: 'JIT & Cell Production', term: 'cell (cellular) production', def: 'Organising the factory floor into self-contained teams ("cells"), each dedicated to producing a complete product family or sub-assembly.', example: 'A dedicated cell assembling a complete car door with cross-trained workers.', vi: 'Sản xuất theo tế bào / nhóm' },
+      { id: 'u7-job-rotation', topic: 'JIT & Cell Production', term: 'job rotation', def: 'Cross-training team members within a cell so they rotate between different tasks, reducing monotony and increasing flexibility.', example: 'Workers in a cell rotating among stamping, welding, and inspection stations.', vi: 'Luân chuyển công việc' },
+      { id: 'u7-work-in-progress', topic: 'JIT & Cell Production', term: 'work-in-progress (WIP)', def: 'Partially completed goods currently moving through the production process between raw materials and finished goods.', example: 'Both Kaizen layouts and cellular manufacturing reduce WIP inventory.', vi: 'Sản phẩm dở dang' },
+      { id: 'u7-bottleneck', topic: 'JIT & Cell Production', term: 'bottleneck', def: 'A congested point or delayed workstation in a production line that slows down the entire manufacturing flow.', example: 'Traditional linear lines risk bottlenecks if one station falls behind.', vi: 'Điểm nghẽn sản xuất' }
+    ];
+
+    const GAP_FILLS = [
+      // Production Basics
+      { topic: 'Production Basics', sentence: '________ is the process of transforming inputs such as raw materials, labour, and capital into valuable outputs.', answers: ['production'] },
+      { topic: 'Production Basics', sentence: 'In the production process, ________ (or conversion) is the heart of production where value is added through processing and assembly.', answers: ['transformation', 'conversion'] },
+      { topic: 'Production Basics', sentence: 'The manufacture of most physical items relies on a reliable source of ________ materials such as raw cotton, wood, or iron ore.', answers: ['raw', 'raw materials'] },
+      { topic: 'Production Basics', sentence: 'Complete products that have passed through all manufacturing stages and are ready to sell are called ________ goods.', answers: ['finished', 'finished goods'] },
+      { topic: 'Production Basics', sentence: 'If ________ costs can be kept to a minimum, a manufacturer can keep its market prices competitive.', answers: ['manufacturing', 'manufacturing costs'] },
+      { topic: 'Production Basics', sentence: 'Our company takes ________ planning seriously: we never start a project without calculating how many people and machines it will need.', answers: ['capacity', 'capacity planning'] },
+      { topic: 'Production Basics', sentence: 'Operating at ________ capacity—the most efficient level of output—keeps unit production costs to a minimum.', answers: ['optimum', 'optimum capacity'] },
+      { topic: 'Production Basics', sentence: 'Without effective ________ allocation—assigning people and machines optimally—we cannot produce enough goods to meet demand.', answers: ['resource', 'resource allocation'] },
+
+      // Strategic Trade-Offs & Quality
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Unless our supplier reduces its ________ time (the time between placing an order and receiving it), we will have to change how we operate.', answers: ['lead', 'lead time', 'cycle', 'cycle time'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'A recession often lowers overall ________ power, forcing manufacturers to reduce output on less popular lines.', answers: ['purchasing', 'purchasing power'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'The company had to issue a ________ recall when potentially dangerous electrical faults were discovered in sold units.', answers: ['product', 'product recall'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Many domestic firms cut manufacturing expenses by using ________ production—making goods in another country for import home.', answers: ['offshore', 'offshore production'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Some electronics makers build ________ obsolescence into their products so they have a limited lifespan and must be replaced sooner.', answers: ['planned', 'planned obsolescence'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Manufacturers, wholesalers, and distributors who make, deliver, and sell products together form the ________ chain.', answers: ['supply', 'supply chain'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Strict quality control ensures no items leave the factory unless there are ________ defects present.', answers: ['zero', 'zero defects'] },
+      { topic: 'Strategic Trade-Offs & Quality', sentence: 'Instead of checking every item, quality inspectors often test a few items from a batch using ________ sampling.', answers: ['random', 'random sampling'] },
+
+      // Production Methods
+      { topic: 'Production Methods', sentence: '________ production involves making a single, unique product—like a custom suit or wedding cake—to a specific customer order.', answers: ['job', 'job production'] },
+      { topic: 'Production Methods', sentence: 'In ________ production, a limited quantity of identical items (such as 100 croissants, then 50 loaves of bread) is made in groups.', answers: ['batch', 'batch production'] },
+      { topic: 'Production Methods', sentence: '________ (or mass) production continuously produces large quantities of standardised items on automated assembly lines.', answers: ['flow', 'flow production', 'mass', 'mass production'] },
+      { topic: 'Production Methods', sentence: 'On an ________ line (or production line), a car moves along a conveyor belt while parts are added at each station.', answers: ['assembly', 'assembly line', 'production', 'production line'] },
+      { topic: 'Production Methods', sentence: 'Doing one repetitive task all day on a mass production line can cause low motivation and worker ________.', answers: ['alienation', 'worker alienation'] },
+
+      // Lean Production & Kaizen
+      { topic: 'Lean Production & Kaizen', sentence: 'Originating from Toyota, ________ production aims to maximise customer value while minimising waste using fewer resources.', answers: ['lean', 'lean production'] },
+      { topic: 'Lean Production & Kaizen', sentence: 'In lean manufacturing, any activity that consumes resources without adding customer value is called ________ (waste).', answers: ['muda', 'waste'] },
+      { topic: 'Lean Production & Kaizen', sentence: '________ is a Japanese philosophy meaning "continuous improvement", involving small incremental changes from every employee.', answers: ['kaizen'] },
+      { topic: 'Lean Production & Kaizen', sentence: 'Kaizen teams solve problems systematically using the four-step ________ cycle: Plan, Do, Check, Act.', answers: ['pdca'] },
+      { topic: 'Lean Production & Kaizen', sentence: 'Keeping large inventories ties up money that could be invested elsewhere, creating an ________ cost for the capital involved.', answers: ['opportunity', 'opportunity cost'] },
+
+      // JIT & Cell Production
+      { topic: 'JIT & Cell Production', sentence: '________-in-Time (JIT) production minimises inventories by receiving materials and making goods only when needed.', answers: ['just', 'just-in-time', 'jit'] },
+      { topic: 'JIT & Cell Production', sentence: 'JIT relies on a "________ system", where production is triggered by actual customer orders rather than forecasts.', answers: ['pull', 'pull system'] },
+      { topic: 'JIT & Cell Production', sentence: 'A ________ system uses visual cards or boards to signal the warehouse when assembly-line components need replenishment.', answers: ['kanban'] },
+      { topic: 'JIT & Cell Production', sentence: 'Because JIT holds little or no ________ stock, any unexpected supplier delay can halt the entire production line.', answers: ['buffer', 'buffer stock'] }
+    ];
+
+    const SHORT_ANSWERS = [
+      {
+        id: 'u7-sa-1',
+        topic: 'Strategic Trade-Offs & Quality',
+        source: 'Stop & Check Q1',
+        isStopCheck: true,
+        question: 'Explain the trade-off a restaurant faces between flexibility and efficiency.',
+        concepts: [
+          { label: 'High flexibility = low efficiency (custom dishes)', keywords: ['flexibility', 'custom', 'ingredient', 'unique', 'slow', 'inefficient'] },
+          { label: 'High efficiency = low flexibility (fast food)', keywords: ['efficient', 'efficiency', 'fast-food', 'identical', 'burger', 'standard'] },
+          { label: 'Core trade-off / cannot maximise both simultaneously', keywords: ['trade-off', 'special request', 'balance', 'cannot'] }
+        ],
+        model: 'A restaurant faces a direct trade-off between flexibility and efficiency because it is difficult to maximise both at the same time. If a restaurant offers high flexibility—allowing customers to customise every ingredient in their dish—each order becomes unique, which slows down the kitchen and makes operations inefficient. Conversely, a highly efficient restaurant such as a fast-food chain prepares thousands of identical burgers using standardised processes, achieving high speed and low unit cost. However, that efficiency comes at the expense of very low flexibility, leaving the kitchen unable to handle special customer requests.'
+      },
+      {
+        id: 'u7-sa-2',
+        topic: 'Production Basics',
+        source: 'Stop & Check Q2',
+        isStopCheck: true,
+        question: 'Apply the three-stage production process model (Input → Transformation → Output) to a service business, such as a university delivering a single course to students.',
+        concepts: [
+          { label: 'Inputs (lecturer knowledge, textbooks, students, IT/classroom)', keywords: ['input', 'intangible', 'lecturer', 'knowledge', 'textbook', 'classroom', 'attention'] },
+          { label: 'Transformation (lectures, discussions, assignments, feedback)', keywords: ['transformation', 'lecture', 'tutorial', 'discussion', 'assignment', 'feedback'] },
+          { label: 'Outputs (educated student, grade, course credit)', keywords: ['output', 'educated student', 'grade', 'mark', 'credit', 'degree'] }
+        ],
+        model: 'The Input–Transformation–Output model applies cleanly to a service business such as a university course. First, the inputs are largely intangible—including the lecturer’s expertise, academic research, and students’ time and attention—alongside tangible resources like textbooks, classrooms, and IT equipment. Second, during transformation, the lecturer conducts lectures and tutorials while students engage in discussions, complete assignments, and receive feedback that turns raw knowledge into understanding. Finally, the output is not a physical product, but an educated student, a final grade, and a course credit toward a degree qualification.'
+      },
+      {
+        id: 'u7-sa-3',
+        topic: 'Production Methods',
+        source: 'Stop & Check Q3',
+        isStopCheck: true,
+        question: 'A company manufactures high-end, artisanal furniture. Another company manufactures simple, plastic chairs for schools. Which production method would each company most likely use, and why?',
+        concepts: [
+          { label: 'Artisanal furniture → Job production', keywords: ['job production', 'artisanal', 'furniture'] },
+          { label: 'Unique, high-quality, specific customer orders', keywords: ['unique', 'custom', 'specific', 'order', 'craftsmanship'] },
+          { label: 'Plastic school chairs → Flow (mass) production', keywords: ['flow', 'mass production', 'plastic chair'] },
+          { label: 'Large volume, identical, low cost, efficiency', keywords: ['large volume', 'identical', 'low-cost', 'low cost', 'efficiency'] }
+        ],
+        model: 'The artisanal furniture company would most likely use job production. Because its pieces are high-end, unique, and often built to specific customer orders and measurements, producing items one at a time allows maximum customisation and craftsmanship. By contrast, the plastic school-chair manufacturer would use flow (mass) production. School chairs are standardised, identical items with high demand, so continuous assembly-line production enables the firm to achieve high output volume, consistent quality, and the lowest possible cost per unit.'
+      },
+      {
+        id: 'u7-sa-4',
+        topic: 'Production Methods',
+        source: 'Stop & Check Q4',
+        isStopCheck: true,
+        question: 'A high-end fashion designer plans to launch a line of bespoke, custom-made suits. A fast-fashion retailer plans to sell thousands of identical, basic t-shirts. Which production method (Job, Batch, or Flow) would be most appropriate for each business, and what is the primary trade-off each business is making?',
+        concepts: [
+          { label: 'Designer → Job production', keywords: ['designer', 'job production', 'bespoke', 'suit'] },
+          { label: 'Designer trade-off: sacrifices low cost/speed for flexibility & quality', keywords: ['sacrific', 'low cost', 'speed', 'flexibility', 'quality'] },
+          { label: 'Fast-fashion → Flow (mass) production', keywords: ['fast-fashion', 'flow', 'mass production', 't-shirt'] },
+          { label: 'Retailer trade-off: sacrifices flexibility/customisation for low unit cost & volume', keywords: ['customis', 'customiz', 'cost per unit', 'volume', 'standard'] }
+        ],
+        model: 'The high-end fashion designer should choose job production because each bespoke suit is a single, unique item tailored to an individual client’s measurements and preferences. In doing so, the designer’s primary trade-off is sacrificing low unit cost and speed in exchange for maximum flexibility and craftsmanship. Conversely, the fast-fashion retailer should use flow (mass) production to manufacture thousands of identical basic t-shirts efficiently on an assembly line. Its primary trade-off is sacrificing product flexibility and customisation to achieve high output volume and the lowest possible cost per unit.'
+      },
+      {
+        id: 'u7-sa-5',
+        topic: 'JIT & Cell Production',
+        source: 'Stop & Check Q5',
+        isStopCheck: true,
+        question: 'What is the fundamental risk of a Just-in-Time (JIT) production system, and what is the single most important requirement to make it work?',
+        concepts: [
+          { label: 'Risk: susceptibility to supply chain disruptions', keywords: ['disruption', 'supply chain', 'halt', 'stop', 'delay'] },
+          { label: 'Reason: little or no buffer stock', keywords: ['buffer stock', 'no inventory', 'minimal inventory'] },
+          { label: 'Requirement: extremely reliable, high-quality suppliers + close collaboration', keywords: ['reliable', 'supplier', 'collaborat', 'relationship', 'high-quality'] }
+        ],
+        model: 'The fundamental risk of a Just-in-Time (JIT) production system is its high susceptibility to supply chain disruptions. Because JIT eliminates warehousing and operates with little or no buffer stock, any delay or defective delivery from a supplier can immediately halt the entire production line. Therefore, the single most important requirement to make JIT work is having extremely reliable, high-quality suppliers. The manufacturer must build a very close, collaborative relationship with those suppliers so materials arrive in exact quantities at the exact moment needed.'
+      },
+      {
+        id: 'u7-sa-6',
+        topic: 'JIT & Cell Production',
+        source: 'Stop & Check Q6',
+        isStopCheck: true,
+        question: 'A major disadvantage of flow (mass) production is that "jobs are boring," which can lead to low motivation and "worker alienation." Explain how the lean manufacturing technique of cellular production can directly address this problem while still maintaining high efficiency.',
+        concepts: [
+          { label: 'Divides line into self-contained cells/teams for a sub-assembly', keywords: ['self-contained', 'cell', 'team', 'sub-assembly', 'product family'] },
+          { label: 'Job rotation & skill variety (cross-trained)', keywords: ['job rotation', 'cross-trained', 'variety', 'rotate', 'multi-skilled'] },
+          { label: 'Ownership & teamwork (pride, quality accountability)', keywords: ['ownership', 'teamwork', 'pride', 'moral', 'accountab'] }
+        ],
+        model: 'Worker alienation occurs when employees repeat one narrow task all day and feel disconnected from the final product. Cellular production addresses this by dividing a long assembly line into smaller, self-contained "cells", where a multi-skilled team is collectively responsible for a complete sub-assembly such as a car door. First, it enables job rotation and skill variety because workers are cross-trained to handle multiple stations, reducing monotony. Second, it builds ownership and teamwork, restoring pride and quality accountability while keeping flow efficiency high and reducing material transport.'
+      },
+      {
+        id: 'u7-sa-7',
+        topic: 'Strategic Trade-Offs & Quality',
+        source: 'Reading 1 Q1',
+        isStopCheck: false,
+        question: 'How do the trade-offs between cost, quality, and flexibility impact production decisions in a company?',
+        concepts: [
+          { label: 'Balance factors to meet market demand & competitiveness', keywords: ['balance', 'demand', 'competitiv'] },
+          { label: 'Cost vs. quality trade-off', keywords: ['cost', 'quality', 'expense'] },
+          { label: 'Flexibility vs. efficiency trade-off', keywords: ['flexibility', 'custom', 'efficiency'] },
+          { label: 'Depends on strategic priorities & target market', keywords: ['strategic', 'priorit', 'target market'] }
+        ],
+        model: 'Production managers must constantly balance cost, quality, and flexibility to meet customer expectations and maintain competitiveness. Lowering production costs often forces compromises in materials or quality, whereas pursuing higher quality usually increases manufacturing expenses. Similarly, offering high flexibility and customisation slows down operations and raises unit costs, while chasing maximum efficiency reduces flexibility. Ultimately, a company’s production decisions depend on its strategic priorities and what its target market values most.'
+      },
+      {
+        id: 'u7-sa-8',
+        topic: 'Production Basics',
+        source: 'Reading 1 Q2',
+        isStopCheck: false,
+        question: 'Discuss the role of human resources in operations management and why they remain important despite increasing automation.',
+        concepts: [
+          { label: 'Motivating staff, communication, positive work culture', keywords: ['motivat', 'communicat', 'environment', 'manag'] },
+          { label: 'Human judgment, innovation, customer interaction', keywords: ['judgment', 'innovation', 'customer', 'skilled'] },
+          { label: 'Training staff to adapt to new technologies', keywords: ['train', 'adapt', 'technolog', 'automation'] }
+        ],
+        model: 'Human resources remain central to operations management even as factories become more automated. HR is vital for motivating workers, maintaining clear communication across teams, and fostering a positive work environment. While machines handle repetitive physical tasks, skilled people are still irreplaceable for activities requiring human judgment, continuous innovation, and direct customer interaction. Moreover, HR plays a key role in training employees so they can adapt to and operate new automated technologies effectively.'
+      },
+      {
+        id: 'u7-sa-9',
+        topic: 'Lean Production & Kaizen',
+        source: 'Reading 1 Q3',
+        isStopCheck: false,
+        question: 'How can lean production techniques like Kaizen and JIT transform the efficiency of a manufacturing process?',
+        concepts: [
+          { label: 'Kaizen: worker engagement, incremental improvements, PDCA', keywords: ['kaizen', 'incremental', 'worker', 'continuous improvement', 'pdca'] },
+          { label: 'JIT: minimal inventory, pull system, better cash flow', keywords: ['jit', 'just-in-time', 'inventory', 'cash flow', 'demand'] },
+          { label: 'Combined result: less waste, streamlined flow, responsiveness', keywords: ['waste', 'streamline', 'responsiv', 'efficiency'] }
+        ],
+        model: 'Lean production techniques such as Kaizen and Just-in-Time (JIT) work together to dramatically improve manufacturing efficiency. Kaizen engages employees at every level in systematic problem-solving—often via the PDCA cycle—to make small, continuous improvements that eliminate waste and streamline factory layouts. Meanwhile, JIT synchronises production with actual customer demand using a pull system, slashing inventory holding costs and freeing up cash flow. Combined, these methods cut non-value-adding activities and make the entire operation faster and more responsive to market changes.'
+      },
+      {
+        id: 'u7-sa-10',
+        topic: 'Production Basics',
+        source: 'Reading 1 Q4',
+        isStopCheck: false,
+        question: 'What factors should a company consider when deciding between "make or buy" for a product or service?',
+        concepts: [
+          { label: 'Cost, quality control, capacity, core competencies', keywords: ['cost', 'quality', 'capacity', 'core competenc'] },
+          { label: 'Supplier reliability, quality & potential savings', keywords: ['supplier', 'reliab', 'saving'] },
+          { label: 'Risks: supply chain stability & intellectual property (IP)', keywords: ['risk', 'supply chain', 'intellectual property', 'ip', 'strategic'] }
+        ],
+        model: 'When making a "make or buy" decision, a company must first evaluate internal factors such as production cost, available capacity, quality control, and its core competencies. Next, it should assess external suppliers’ reliability, quality standards, and whether outsourcing yields genuine cost savings without harming strategic goals. Finally, managers must conduct a careful risk assessment covering supply chain stability—to avoid delays—and intellectual property (IP) concerns if proprietary designs are shared externally. Only by weighing all these trade-offs can a firm decide whether to produce in-house or buy from a supplier.'
+      },
+      {
+        id: 'u7-sa-11',
+        topic: 'Production Methods',
+        source: 'Reading 1 Q5',
+        isStopCheck: false,
+        question: 'Compare and contrast job, batch, and flow production methods. What are the advantages and disadvantages of each?',
+        concepts: [
+          { label: 'Job: bespoke/unique, high flexibility/quality vs. costly & slow', keywords: ['job', 'unique', 'bespoke', 'flexibility', 'costly', 'time-consuming'] },
+          { label: 'Batch: groups/batches, variety & moderate cost vs. setup downtime & inventory', keywords: ['batch', 'group', 'variety', 'downtime', 'setup', 'inventory'] },
+          { label: 'Flow: continuous/standardised, low unit cost vs. inflexible & high setup cost', keywords: ['flow', 'mass', 'standard', 'continuous', 'inflexible', 'initial'] }
+        ],
+        model: 'Job, batch, and flow production sit along a spectrum from high customisation to high volume. Job production makes single, unique items to customer order (like custom suits), delivering high quality and flexibility but at high unit cost and slow speed. Batch production produces groups of identical items (like batches of bread), balancing product variety and moderate cost, though it suffers from machine-setup downtime and higher inventory costs between batches. Flow production runs continuously on assembly lines to make standardised goods (like bottled drinks), achieving ultra-low unit costs and economies of scale, yet it is inflexible and requires heavy initial investment.'
+      },
+      {
+        id: 'u7-sa-12',
+        topic: 'Lean Production & Kaizen',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'What is "Muda" in lean production, and what are the eight forms of waste summarised by the acronym DOWNTIME?',
+        concepts: [
+          { label: 'Muda = non-value-adding activity consuming resources', keywords: ['muda', 'no value', 'non-value', 'waste', 'resource'] },
+          { label: 'Defects, Overproduction, Waiting, Non-Utilized Talent', keywords: ['defect', 'overproduction', 'waiting', 'talent'] },
+          { label: 'Transportation, Inventory, Motion, Extra-Processing', keywords: ['transport', 'inventory', 'motion', 'extra-processing', 'extra processing'] }
+        ],
+        model: 'In lean production, "muda" refers to any activity that consumes time, materials, or effort without adding value for the customer. The eight wastes are remembered by the acronym DOWNTIME: Defects (failed quality), Overproduction (making more than demanded), Waiting (idle time between steps), and Non-Utilised Talent (underusing employee skills). The remaining four are Transportation (unnecessary movement of goods), Inventory (excess unprocessed stock), Motion (unnecessary worker movement), and Extra-Processing (doing more work than required). Eliminating these eight wastes is the core goal of lean tools such as Kaizen and JIT.'
+      },
+      {
+        id: 'u7-sa-13',
+        topic: 'JIT & Cell Production',
+        source: 'Reading 2 Analysis',
+        isStopCheck: false,
+        question: 'Why might a firm hold a large inventory of raw materials and finished goods, and what costs or risks ultimately led to the development of Just-in-Time (JIT)?',
+        concepts: [
+          { label: 'Pros: protection against price rises, delivery delays & demand swings', keywords: ['price rise', 'delay', 'strike', 'demand', 'flexib', 'larger'] },
+          { label: 'Costs: warehousing, labour, insurance & opportunity cost of capital', keywords: ['warehous', 'labour', 'insur', 'opportunity cost'] },
+          { label: 'Risks: obsolescence, breakage, theft, price discounts → JIT', keywords: ['obsolescence', 'breakage', 'theft', 'discount', 'jit', 'just-in-time'] }
+        ],
+        model: 'Holding a large inventory protects a business against temporary price rises, supplier delays or strikes, and sudden swings in customer demand, while allowing longer production runs with fewer setups. However, keeping high stock incurs heavy warehousing, handling labour, and insurance expenses, as well as the opportunity cost of tying up capital that could be invested more profitably elsewhere. Firms also face risks of obsolescence—especially in fast-moving tech—alongside breakage, theft, and forced price discounts to clear unsold goods. These mounting costs and risks ultimately drove manufacturers to adopt the Just-in-Time (JIT) system.'
+      }
+    ];
+
+    // State
+    let activeTab = 'flashcards';
+    let fcTopic = 'all';
+    let fcUnmasteredOnly = false;
+    let fcDefFirst = true;
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcDeck = [...TERMS];
+
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ftu_u7_mastered') || '[]');
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {}
+
+    let gfPool = [...GAP_FILLS];
+    let gfIndex = 0;
+    let gfCorrect = 0;
+    let gfWrong = 0;
+    let gfWrongItems = [];
+    let gfCheckedCurrent = false;
+
+    const topics = [...new Set(TERMS.map(t => t.topic))];
+    const fcSelect = document.getElementById('fc-topic-filter');
+    const glSelect = document.getElementById('gl-topic-filter');
+    topics.forEach(tp => {
+      fcSelect.add(new Option(tp, tp));
+      glSelect.add(new Option(tp, tp));
+    });
+
+    function saveMastered() {
+      try { localStorage.setItem('ftu_u7_mastered', JSON.stringify([...masteredIds])); } catch (e) {}
+    }
+
+    function updateStats() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-total').textContent = TERMS.length;
+      const attempted = gfCorrect + gfWrong;
+      const pct = attempted > 0 ? Math.round((gfCorrect / attempted) * 100) : 0;
+      document.getElementById('stat-quiz-score').textContent = `${pct}%`;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isAct = b.dataset.tab === activeTab;
+          b.className = isAct
+            ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white'
+            : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.getElementById('view-flashcards').classList.toggle('hidden', activeTab !== 'flashcards');
+        document.getElementById('view-gapfills').classList.toggle('hidden', activeTab !== 'gapfills');
+        document.getElementById('view-shortanswer').classList.toggle('hidden', activeTab !== 'shortanswer');
+        document.getElementById('view-glossary').classList.toggle('hidden', activeTab !== 'glossary');
+      });
+    });
+
+    // Flashcard logic
+    function rebuildDeck() {
+      fcDeck = TERMS.filter(t => {
+        const topicOk = fcTopic === 'all' || t.topic === fcTopic;
+        const mastOk = !fcUnmasteredOnly || !masteredIds.has(t.id);
+        return topicOk && mastOk;
+      });
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+      document.getElementById('fc-card').classList.remove('rotate-y-180');
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('fc-card');
+      const emptyEl = document.getElementById('fc-empty');
+      if (fcDeck.length === 0) {
+        cardEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+      cardEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const item = fcDeck[fcIndex];
+      fcFlipped = false;
+      cardEl.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-front-topic').textContent = item.topic;
+      document.getElementById('fc-back-topic').textContent = item.topic;
+
+      const isMast = masteredIds.has(item.id);
+      const statusBadge = document.getElementById('fc-front-status');
+      if (isMast) {
+        statusBadge.textContent = 'Mastered ✓';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        statusBadge.textContent = 'Learning';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      if (fcDefFirst) {
+        document.getElementById('fc-front-label').textContent = 'Definition / Clue';
+        document.getElementById('fc-front-text').textContent = item.def;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = '';
+      } else {
+        document.getElementById('fc-front-label').textContent = 'Key Term';
+        document.getElementById('fc-front-text').textContent = item.term;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = item.def;
+      }
+
+      document.getElementById('fc-back-example').textContent = `Example: ${item.example}`;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    document.getElementById('fc-card').addEventListener('click', flipCard);
+    document.addEventListener('keydown', (e) => {
+      if (activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.add(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      if (fcUnmasteredOnly) {
+        rebuildDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderCard();
+      }
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.delete(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    fcSelect.addEventListener('change', (e) => {
+      fcTopic = e.target.value;
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-unmastered-toggle').addEventListener('click', (e) => {
+      fcUnmasteredOnly = !fcUnmasteredOnly;
+      e.target.textContent = `Unmastered Only: ${fcUnmasteredOnly ? 'On' : 'Off'}`;
+      e.target.className = fcUnmasteredOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors';
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-direction-btn').addEventListener('click', (e) => {
+      fcDefFirst = !fcDefFirst;
+      e.target.textContent = fcDefFirst ? 'Front: Definition → Back: Term' : 'Front: Term → Back: Definition';
+      renderCard();
+    });
+
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // Gap-fill logic
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?;:'"()]/g, '');
+    }
+
+    function startGapFillSet(mode) {
+      let pool = [...GAP_FILLS];
+      if (mode === 'exam15') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        pool = pool.slice(0, 15);
+      }
+      gfPool = pool;
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+      updateStats();
+    }
+
+    function renderGapFill() {
+      const q = gfPool[gfIndex];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-topic-badge').textContent = q.topic;
+      document.getElementById('gf-progress').textContent = `Question ${gfIndex + 1} of ${gfPool.length}`;
+      document.getElementById('gf-sentence').textContent = q.sentence;
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+
+      const input = document.getElementById('gf-input');
+      input.value = '';
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById('gf-hint-box').classList.add('hidden');
+      document.getElementById('gf-feedback').classList.add('hidden');
+      document.getElementById('gf-submit-btn').disabled = false;
+      document.getElementById('gf-prev-btn').disabled = gfIndex === 0;
+      document.getElementById('gf-next-btn').textContent = gfIndex === gfPool.length - 1 ? 'Finish Set →' : 'Next Question →';
+    }
+
+    document.getElementById('gf-hint-btn').addEventListener('click', () => {
+      const primary = gfPool[gfIndex].answers[0];
+      const masked = primary.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('gf-hint-box');
+      box.textContent = `Hint (${primary.split(' ').length} word${primary.split(' ').length > 1 ? 's' : ''}): ${masked}`;
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('gf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gfCheckedCurrent) {
+        goNextGapFill();
+        return;
+      }
+      const userVal = normalize(document.getElementById('gf-input').value);
+      if (!userVal) return;
+
+      const q = gfPool[gfIndex];
+      const isRight = q.answers.some(ans => normalize(ans) === userVal);
+      gfCheckedCurrent = true;
+      document.getElementById('gf-input').disabled = true;
+      document.getElementById('gf-submit-btn').disabled = true;
+
+      const fb = document.getElementById('gf-feedback');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        gfCorrect++;
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold">Correct! ✓</div><div>Accepted key term: <span class="font-semibold">${q.answers[0]}</span></div>`;
+      } else {
+        gfWrong++;
+        if (!gfWrongItems.includes(q)) gfWrongItems.push(q);
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">Not quite ✗</div><div>Exact key term: <span class="font-semibold underline">${q.answers[0]}</span></div>`;
+      }
+
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+      updateStats();
+    });
+
+    function goNextGapFill() {
+      if (gfIndex < gfPool.length - 1) {
+        gfIndex++;
+        renderGapFill();
+      } else {
+        document.getElementById('gf-card').classList.add('hidden');
+        document.getElementById('gf-summary').classList.remove('hidden');
+        const total = gfCorrect + gfWrong;
+        const pct = total > 0 ? Math.round((gfCorrect / total) * 100) : 0;
+        document.getElementById('gf-summary-text').textContent = `You answered ${gfCorrect} out of ${total} checked questions correctly (${pct}%).`;
+        document.getElementById('gf-retry-wrong-btn').classList.toggle('hidden', gfWrongItems.length === 0);
+      }
+    }
+
+    document.getElementById('gf-next-btn').addEventListener('click', goNextGapFill);
+    document.getElementById('gf-prev-btn').addEventListener('click', () => {
+      if (gfIndex > 0) {
+        gfIndex--;
+        renderGapFill();
+      }
+    });
+
+    document.getElementById('gf-topic-filter').addEventListener('change', (e) => startGapFillSet(e.target.value));
+    document.getElementById('gf-reset-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-restart-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-retry-wrong-btn').addEventListener('click', () => {
+      if (gfWrongItems.length === 0) return;
+      gfPool = [...gfWrongItems];
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+    });
+
+    // Short-Answer logic
+    let saFilter = 'all';
+    let saPool = [...SHORT_ANSWERS];
+    let saIndex = 0;
+    let saDrafts = {};
+    let saChecked = new Set();
+    try {
+      const savedSa = JSON.parse(localStorage.getItem('ftu_u7_sa_checked') || '[]');
+      if (Array.isArray(savedSa)) saChecked = new Set(savedSa);
+    } catch (e) {}
+
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length;
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSaCounter() {
+      const txt = document.getElementById('sa-textarea').value;
+      const sCount = countSentences(txt);
+      const wCount = countWords(txt);
+      document.getElementById('sa-length-counter').textContent = `${sCount} sentence${sCount === 1 ? '' : 's'} • ${wCount} word${wCount === 1 ? '' : 's'}`;
+    }
+
+    function renderShortAnswer() {
+      const item = saPool[saIndex];
+      document.getElementById('sa-topic-badge').textContent = item.topic;
+      document.getElementById('sa-source-badge').textContent = item.source;
+      document.getElementById('sa-progress').textContent = `Question ${saIndex + 1} of ${saPool.length}`;
+      document.getElementById('sa-question').textContent = item.question;
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+      document.getElementById('sa-total-count').textContent = SHORT_ANSWERS.length;
+
+      const ta = document.getElementById('sa-textarea');
+      ta.value = saDrafts[item.id] || '';
+      updateSaCounter();
+
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+      document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      document.getElementById('sa-prev-btn').disabled = saIndex === 0;
+      document.getElementById('sa-next-btn').disabled = saIndex === saPool.length - 1;
+    }
+
+    document.getElementById('sa-textarea').addEventListener('input', (e) => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = e.target.value;
+      updateSaCounter();
+    });
+
+    document.getElementById('sa-clear-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = '';
+      document.getElementById('sa-textarea').value = '';
+      updateSaCounter();
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+    });
+
+    document.getElementById('sa-submit-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const raw = document.getElementById('sa-textarea').value.trim();
+      const fbEl = document.getElementById('sa-feedback');
+      const tipEl = document.getElementById('sa-revision-tip');
+
+      if (!raw) {
+        fbEl.classList.remove('hidden');
+        document.getElementById('sa-score-badge').textContent = 'Write an answer first';
+        document.getElementById('sa-score-badge').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800';
+        document.getElementById('sa-length-feedback').textContent = 'Try drafting your own 4–6 sentence answer in the box above before checking feedback and the model answer.';
+        document.getElementById('sa-concepts-list').innerHTML = '';
+        tipEl.textContent = 'Tip: Start with a direct topic sentence answering the question, then add 2–3 supporting points using Unit 7 key terms and a brief example if relevant.';
+        return;
+      }
+
+      saChecked.add(item.id);
+      try { localStorage.setItem('ftu_u7_sa_checked', JSON.stringify([...saChecked])); } catch (e) {}
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+
+      const lower = raw.toLowerCase();
+      const sCount = countSentences(raw);
+      const wCount = countWords(raw);
+
+      let matched = 0;
+      const missingLabels = [];
+      const chipsHtml = item.concepts.map(c => {
+        const hit = c.keywords.some(kw => lower.includes(kw));
+        if (hit) matched++;
+        else missingLabels.push(c.label);
+        return hit
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${c.label}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">✗ Missing: ${c.label}</span>`;
+      }).join('');
+
+      document.getElementById('sa-concepts-list').innerHTML = chipsHtml;
+
+      const scoreBadge = document.getElementById('sa-score-badge');
+      scoreBadge.textContent = `${matched}/${item.concepts.length} Key Ideas`;
+      scoreBadge.className = matched === item.concepts.length
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800';
+
+      let lenMsg = '';
+      if (sCount < 4) {
+        lenMsg = `Your answer currently has ${sCount} sentence(s) (${wCount} words) — shorter than the FTU 4–6 sentence target. Expand with explanation or an example from the slides.`;
+      } else if (sCount > 6) {
+        lenMsg = `Your answer has ${sCount} sentences (${wCount} words) — slightly over the 4–6 sentence target. Try tightening repetitive phrases so it stays crisp.`;
+      } else {
+        lenMsg = `Great length! Your answer has ${sCount} sentences (${wCount} words), right inside the 4–6 sentence FTU target.`;
+      }
+      document.getElementById('sa-length-feedback').textContent = lenMsg;
+
+      if (missingLabels.length > 0) {
+        tipEl.textContent = `Suggested revision: Try adding these missing idea(s) to make your answer complete — ${missingLabels.join('; ')}. Then compare with the model answer below.`;
+      } else if (sCount < 4) {
+        tipEl.textContent = 'Suggested revision: You hit the key concepts! Develop your points into 4–6 full sentences by adding a brief real-world example.';
+      } else {
+        tipEl.textContent = 'Strong draft! Compare your phrasing and key-term precision with the model answer below to polish your final exam response.';
+      }
+
+      fbEl.classList.remove('hidden');
+    });
+
+    document.getElementById('sa-show-model-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const box = document.getElementById('sa-model-box');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('sa-model-text').textContent = item.model;
+        const mSent = countSentences(item.model);
+        const mWords = countWords(item.model);
+        document.getElementById('sa-model-meta').textContent = `${mSent} sentences • ${mWords} words`;
+        box.classList.remove('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Hide Model Answer';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      }
+    });
+
+    document.getElementById('sa-prev-btn').addEventListener('click', () => {
+      if (saIndex > 0) { saIndex--; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-next-btn').addEventListener('click', () => {
+      if (saIndex < saPool.length - 1) { saIndex++; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-topic-filter').addEventListener('change', (e) => {
+      saFilter = e.target.value;
+      saPool = saFilter === 'stopcheck' ? SHORT_ANSWERS.filter(q => q.isStopCheck) : [...SHORT_ANSWERS];
+      saIndex = 0;
+      renderShortAnswer();
+    });
+
+    // Glossary logic
+    function renderGlossary() {
+      const q = document.getElementById('gl-search').value.toLowerCase().trim();
+      const tp = document.getElementById('gl-topic-filter').value;
+      const listEl = document.getElementById('gl-list');
+      const filtered = TERMS.filter(t => {
+        const tpOk = tp === 'all' || t.topic === tp;
+        const qOk = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q);
+        return tpOk && qOk;
+      });
+      listEl.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">${t.term}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.topic}</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="italic truncate max-w-[70%]">Ex: ${t.example}</span>
+            <span class="font-medium text-indigo-700">${t.vi}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gl-search').addEventListener('input', renderGlossary);
+    document.getElementById('gl-topic-filter').addEventListener('change', renderGlossary);
+
+    // Init
+    updateStats();
+    rebuildDeck();
+    renderGapFill();
+    renderGlossary();
+    renderShortAnswer();
+  </script>
+</body>
+</html>
